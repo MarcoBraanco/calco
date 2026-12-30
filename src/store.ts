@@ -1,5 +1,5 @@
 import { batch, computed, effect, signal } from '@preact/signals';
-import { AMPS, CABS, RIFFS, type AmpInfo } from './catalog';
+import { AMPS, RIFFS, type AmpInfo } from './catalog';
 import { bakeIr } from './dsp/cab-ir';
 import type { Echo } from './dsp/echo';
 import { zip } from './dsp/zip';
@@ -13,6 +13,7 @@ import { encodeWav } from './dsp/wav';
 import { num, t, type Key } from './i18n';
 import { loadSession, saveSession } from './session';
 import { listenToTab, NoTabAudio } from './audio/listen';
+import { ampText, formatSettingsText } from './settings-text';
 import type { Found } from './search';
 import { fetchModelJson, fetchTone, finishSelect, openSelect, type T3kModel, type T3kTone } from './tone3000';
 
@@ -391,25 +392,10 @@ function loadRig(): Promise<void> {
 }
 
 export function settingsText(): string {
-  const s = settings.value;
-  const line = (k: Key, v: number) => `${t(k)}: ${v > 0 ? '+' : ''}${num(v)} dB`;
-  const cab = CABS.find((c) => c.id === cabId.value)?.name ?? t('noCab');
-  return [
-    title(),
-    `${ampName(amp.value)} (NAM A2)${amp.value.tone ? ` ${amp.value.tone.url}` : ''}`,
-    `${t('cab')}: ${cab}`,
-    line('drive', s.gain),
-    `${line('bass', s.eq[0])} (120 Hz)`,
-    `${line('lowmid', s.eq[1])} (350 Hz)`,
-    `${line('mid', s.eq[2])} (900 Hz)`,
-    `${line('treble', s.eq[3])} (2.4 kHz)`,
-    `${line('presence', s.eq[4])} (4.5 kHz)`,
-    `${t('reverb')}: ${Math.round(s.reverb * 100)}%`,
-    ...(s.delay > 0 ? [`${t('delay')}: ${Math.round(s.delay * 100)}%, ${Math.round(s.time * 1000)} ms`] : []),
-  ].join('\n');
+  return formatSettingsText(title(), amp.value, cabId.value, settings.value, { t, num });
 }
 const title = () => song.value?.title ?? shared.value?.song ?? 'Calco';
-export const ampName = (a: Amp) => (a.setting ? `${a.name}, ${t(a.setting === 'low' ? 'gainLow' : 'gainHigh')}` : a.name);
+export const ampName = (a: Amp) => ampText(a, t);
 
 // Taking the sound elsewhere
 
