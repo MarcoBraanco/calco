@@ -44,7 +44,11 @@ The optional TONE3000 key (`.env.example`) is not needed to work on the app.
 
 ## Good places to start
 
-Look for issues labelled [`good first issue`](https://github.com/leofdezzz/calco/labels/good%20first%20issue). If you want to work on one, leave a comment and I will answer.
+Look for issues labelled [`good first issue`](https://github.com/leofdezzz/calco/labels/good%20first%20issue). Tests, documentation, accessibility and translations are all welcome, and you can write to me in English or Spanish.
+
+- One `good first issue` at a time so more contributors get a turn; please comment on the issue before opening a PR.
+- If someone has already said they are working on an issue, please choose another one. If you can't finish the issue you claimed, leave a comment so someone else can take it.
+- After your pull request is merged, you are welcome to pick another issue. If it's your first pull request, I'm happy to help.
 
 ## Reports that help a lot
 
