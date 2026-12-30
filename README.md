@@ -2,6 +2,8 @@
 
 # Calco
 
+[![Good first issues](https://img.shields.io/github/issues/leofdezzz/calco/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/leofdezzz/calco/labels/good%20first%20issue) [![Contributors](https://img.shields.io/github/contributors/leofdezzz/calco)](https://github.com/leofdezzz/calco/graphs/contributors) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Trace the guitar sound of any song.** Search for a song and Calco pulls out the guitar, finds the amp, cab and settings that come closest, and lets you play through them, all in the browser.
 
 ### [Open Calco](https://leofdezzz.github.io/calco/)
@@ -119,6 +121,12 @@ node scripts/evaluate.ts
 ## Contributing
 
 The most useful things right now: reports from Firefox, Safari and real guitars, songs where the answer is known and Calco gets it wrong, and better ways to estimate drive. Run `npm test` and `npm run build` before opening a pull request.
+
+### Contributors
+
+<a href="https://github.com/leofdezzz/calco/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=leofdezzz/calco" alt="Calco contributors" />
+</a>
 
 ## Credits and license
 
